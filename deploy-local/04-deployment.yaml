@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubelab
+  namespace: kubelab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubelab
+  template:
+    metadata:
+      labels:
+        app: kubelab
+    spec:
+      serviceAccountName: kubelab-admin
+      containers:
+      - name: kubelab
+        image: ghcr.io/natrontech/kubelab:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8090
+          name: http
+        volumeMounts:
+        - name: pb-data
+          mountPath: /app/kubelab/pb_data
+        envFrom:
+        - configMapRef:
+            name: kubelab-config
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "500m"
+          limits:
+            memory: "4Gi"
+            cpu: "2"
+      volumes:
+      - name: pb-data
+        persistentVolumeClaim:
+          claimName: kubelab-pvc

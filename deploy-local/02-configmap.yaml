@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kubelab-config
+  namespace: kubelab
+data:
+  # LOCAL: "false" - не устанавливаем, чтобы использовать in-cluster config
+  KUBELAB_AGENT_IMAGE: "ghcr.io/natrontech/kubelab-agent:latest"
+  CODE_SERVER_IMAGE: "ghcr.io/natrontech/kubelab-code-server:latest"
+  ALLOWED_HOSTS: "127.0.0.1.nip.io"
+  RESOURCE_NAME: "kubelab"
+  AGENT_INGRESS_CLASS: "nginx"
+  PODS_LIMIT: "70"
+  STORAGE_LIMIT: "50Gi"
+  VCLUSTER_CHART_VERSION: "0.16.4"
+  VCLUSTER_VALUES_FILE_PATH: "./vcluster-values.yaml"
+  CronTick: "* * * * *"
+  TlsSecretName: "kubelab-tls"
