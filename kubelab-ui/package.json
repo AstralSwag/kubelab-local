@@ -55,7 +55,7 @@
     "@floating-ui/dom": "^1.2.8",
     "@picocss/pico": "^2.0.6",
     "@sveltejs/adapter-node": "^1.2.1",
-    "@sveltejs/adapter-static": "^2.0.3",
+    "@sveltejs/adapter-static": "^3.0.10",
     "@webcontainer/api": "^1.1.9",
     "chart.js": "^4.3.0",
     "lucide-svelte": "^0.265.0",
